@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Programs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.staubli.com/robotics/VAL3/Program/2">
+  <Program name="start">
+    <Locals>
+      <Local name="l_nCnt" type="num" xsi:type="array" size="1" />
+      <Local name="l_jJoint" type="jointRx" xsi:type="array" size="1" />
+    </Locals>
+    <Code><![CDATA[begin
+  
+  enablePower()
+  wait(isSettled())
+  
+  for l_nCnt = 1 to 10 step 1
+    //    movel(pfScanOrigin,tProbe,mNomSpeed)
+    pointToJoint(tProbe,herej(),pfScanOrigin,l_jJoint)
+    movej(l_jJoint,tProbe,mNomSpeed)
+    waitEndMove()
+    wait(isSettled())
+    delay(1)
+    //    movel(pfLoadOrigin,tProbe,mNomSpeed)
+    pointToJoint(tProbe,herej(),pfLoadOrigin,l_jJoint)
+    movej(l_jJoint,tProbe,mNomSpeed)
+    waitEndMove()
+    wait(isSettled())
+    delay(1)
+  endFor
+  
+  disablePower()
+  
+  //  userPage("main")
+  
+  //  while true
+  
+  ////    sString0 = "SETPAYLOADMASS120CGX102CGY130CGZ24IXX152IYX33.2IZX-61IXY2.22IYY63IZY-403IXZ25IYZ98IZZ120"
+  //    getPayload(tProbe,nMass,trGC,nIM)
+    
+  //    //    sString1 = mid(sString0,100, 14)
+    
+  
+  //    //    sString1 = toNum(sString1,nNum0,bOK)
+  //    nNum0 = nMass
+  //    sMass = toString(".2", nNum0)
+  
+  //    //    sString1 = toNum(sString1,nNum0,bOK)
+  //    nNum0 = trGC.x
+  //    sCGX = toString(".2", nNum0)
+  
+  //    //    sString1 = toNum(sString1,nNum0,bOK)
+  //    nNum0 = trGC.y
+  //    sCGY = toString(".2", nNum0)
+  
+  //    //    sString1 = toNum(sString1,nNum0,bOK)
+  //    nNum0 = trGC.z
+  //    sCGZ = toString(".2", nNum0)
+  
+  //    //    sString1 = toNum(sString1,nNum0,bOK)
+  //    nNum0 = nIM[0,0]
+  //    sIM[0,0] = toString(".2", nNum0)
+  
+  //    //    sString1 = toNum(sString1,nNum0,bOK)
+  //    nNum0 = nIM[0,1]
+  //    sIM[0,1] = toString(".2", nNum0)
+  
+  //    //    sString1 = toNum(sString1,nNum0,bOK)
+  //    nNum0 = nIM[0,2]
+  //    sIM[0,2] = toString(".2", nNum0)
+  
+  //    //    sString1 = toNum(sString1,nNum0,bOK)
+  //    nNum0 = nIM[1,0]
+  //    sIM[1,0] = toString(".2", nNum0)
+  
+  //    //    sString1 = toNum(sString1,nNum0,bOK)
+  //    nNum0 = nIM[1,1]
+  //    sIM[1,1] = toString(".2", nNum0)
+  
+  //    //    sString1 = toNum(sString1,nNum0,bOK)
+  //    nNum0 = nIM[1,2]
+  //    sIM[1,2] = toString(".2", nNum0)
+  
+  //    //    sString1 = toNum(sString1,nNum0,bOK)
+  //    nNum0 = nIM[2,0]
+  //    sIM[2,0] = toString(".2", nNum0)
+  
+  //    //    sString1 = toNum(sString1,nNum0,bOK)
+  //    nNum0 = nIM[2,1]
+  //    sIM[2,1] = toString(".2", nNum0)
+  
+  //    //    sString1 = toNum(sString1,nNum0,bOK)
+  //    nNum0 = nIM[2,2]
+  //    sIM[2,2] = toString(".2", nNum0)
+    
+    
+  
+  //  endWhile
+  
+end]]></Code>
+  </Program>
+</Programs>

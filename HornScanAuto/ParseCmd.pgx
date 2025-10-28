@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Programs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.staubli.com/robotics/VAL3/Program/2">
+  <Program name="ParseCmd">
+    <Code><![CDATA[begin
+// Parse Command
+// Created By: Ryan Pang
+// Created On: 20240919
+//
+// Description: Takes a command string that SocketListen() places in sPrompt and translates them into the appropriate VAL3 commands
+//
+// Notes:
+//
+  
+  // Signal CMD parsing in process
+  bParse=true
+  
+  switch sPrompt
+    // Begin Test sequence - set bStart to true
+    case "START"
+      bStart=true
+    break
+    // Stop the run - set bStart to false and return to start point
+    case "STOP"
+      bStart=false
+    break
+    // Move to the next point - set bGO to true
+    case "GO"
+      bGo=true
+    break
+    // Power TX2-90XL
+    case "ON"
+      enablePower()
+    break
+    // Power down TX2-90XL
+    case "OFF"
+      disablePower()
+    break
+    // Notify remote connection that the command was not recongnized   
+    default
+      call SocketWrite("COMMAND NOT FOUND")
+    break
+  endSwitch
+  
+  // Signal completion of CMD parsing
+  bParse=false
+  // Clear the CMD string array
+  sPrompt = delete(sPrompt,len(sPrompt),0)
+  
+end]]></Code>
+  </Program>
+</Programs>

@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.staubli.com/robotics/VAL3/Data/2">
+  <Datas>
+    <Data name="mNomSpeed" access="private" xsi:type="array" type="mdesc" size="1" />
+    <Data name="nNum0" access="private" xsi:type="array" type="num" size="1" />
+    <Data name="nNum1" access="private" xsi:type="array" type="num" size="1" />
+    <Data name="nNum2" access="private" xsi:type="array" type="num" size="1" />
+    <Data name="sString0" access="private" xsi:type="array" type="string" size="1" />
+    <Data name="sString1" access="private" xsi:type="array" type="string" size="1" />
+    <Data name="sString2" access="private" xsi:type="array" type="string" size="1" />
+    <Data name="sOutput" access="private" xsi:type="array" type="string" size="1" />
+    <Data name="bOK" access="private" xsi:type="array" type="bool" size="1" />
+    <Data name="sMass" access="private" xsi:type="array" type="string" size="1" />
+    <Data name="sCGX" access="private" xsi:type="array" type="string" size="1" />
+    <Data name="sCGY" access="private" xsi:type="array" type="string" size="1" />
+    <Data name="sCGZ" access="private" xsi:type="array" type="string" size="1" />
+    <Data name="sIM" access="private" xsi:type="array" type="string" size="3 3" />
+    <Data name="tProbe" access="private" xsi:type="array" type="tool" size="1">
+      <Value key="0" z="268.2875" fatherId="flange[0]" />
+    </Data>
+    <Data name="nMass" access="private" xsi:type="array" type="num" size="1" />
+    <Data name="nIM" access="private" xsi:type="array" type="num" size="3 3" />
+    <Data name="trGC" access="private" xsi:type="array" type="trsf" size="1" />
+    <Data name="pScanArea" access="private" xsi:type="array" type="pointRx" size="5">
+      <Value key="0" y="100" z="330" ry="90" fatherId="fScan[0]" />
+      <Value key="1" y="-100" z="330" ry="90" fatherId="fScan[0]" />
+      <Value key="2" y="-100" z="130" ry="90" fatherId="fScan[0]" />
+      <Value key="3" y="100" z="130" ry="90" fatherId="fScan[0]" />
+      <Value key="4" y="100" z="330" ry="90" fatherId="fScan[0]" />
+    </Data>
+    <Data name="fLoad" access="private" xsi:type="array" type="frame" size="1">
+      <Value key="0" x="50" y="-1100" z="-400" rz="-90.0000025044782" fatherId="world[0]" />
+    </Data>
+    <Data name="fScan" access="private" xsi:type="array" type="frame" size="1">
+      <Value key="0" x="1352.55" fatherId="world[0]" />
+    </Data>
+    <Data name="pfScanOrigin" access="private" xsi:type="array" type="pointRx" size="1">
+      <Value key="0" ry="90" shoulder="lefty" elbow="epositive" wrist="wfree" fatherId="fScan[0]" />
+    </Data>
+    <Data name="pfLoadOrigin" access="private" xsi:type="array" type="pointRx" size="1">
+      <Value key="0" ry="90" shoulder="lefty" elbow="epositive" wrist="wfree" fatherId="fLoad[0]" />
+    </Data>
+  </Datas>
+</Database>

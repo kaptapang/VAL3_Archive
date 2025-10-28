@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Programs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.staubli.com/robotics/VAL3/Program/2">
+  <Program name="start">
+    <Locals>
+      <Local name="l_nZ" type="num" xsi:type="array" size="1" />
+      <Local name="l_nY" type="num" xsi:type="array" size="1" />
+      <Local name="l_pPoint" type="pointRx" xsi:type="array" size="1" />
+      <Local name="l_bRowDone" type="bool" xsi:type="array" size="1" />
+      <Local name="l_step" type="num" xsi:type="array" size="1" />
+      <Local name="l_pnt" type="point" xsi:type="array" size="1" />
+    </Locals>
+    <Code><![CDATA[begin
+  userPage("index")
+  l_pPoint=pScan[0]
+  l_bRowDone=false
+  l_step=nstep  
+  while true
+    bStart=false
+    wait(bStart==true)
+//    movej(jStart,tTool,mNomSpeed)
+//    waitEndMove()
+    l_pnt = jointToPoint(tTool, fPlane[0], jMid)
+    movel(l_pnt,tTool,mNomSpeed)
+    waitEndMove()
+    bStart=false
+    wait(bStart==true)
+    //    delay(1)
+    movel(pScan[0],tTool,mNomSpeed)
+    waitEndMove()
+//    delay(1)
+    for l_nZ=pScan[0].trsf.z to pScan[2].trsf.z step -l_step
+      if l_bRowDone==false
+        for l_nY=pScan[0].trsf.y to pScan[1].trsf.y step -l_step
+          movel(l_pPoint,tTool,mNomSpeed)
+          waitEndMove()
+          //          delay(1)
+          l_pPoint.trsf.y=l_pPoint.trsf.y-l_step
+          bStart=false
+          wait(bStart==true)
+        endFor
+        l_bRowDone=!l_bRowDone
+        l_pPoint.trsf.y=l_pPoint.trsf.y+l_step
+      else
+        for l_nY=pScan[1].trsf.y to pScan[0].trsf.y step l_step
+          movel(l_pPoint,tTool,mNomSpeed)
+          waitEndMove()
+          //          delay(1)
+          l_pPoint.trsf.y=l_pPoint.trsf.y+l_step
+          bStart=false
+          wait(bStart==true)
+        endFor
+        l_bRowDone=!l_bRowDone
+        l_pPoint.trsf.y=l_pPoint.trsf.y-l_step
+      endIf
+      l_pPoint.trsf.z=l_pPoint.trsf.z-l_step
+    endFor
+    l_pPoint=pScan[0]
+    l_bRowDone=false
+  endWhile
+end]]></Code>
+  </Program>
+</Programs>

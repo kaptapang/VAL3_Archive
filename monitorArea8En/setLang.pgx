@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Programs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.staubli.com/robotics/VAL3/Program/2">
+  <Program name="setLang">
+    <Parameters xmlns="http://www.staubli.com/robotics/VAL3/Param/1">
+      <Parameter name="x_sLanguage" type="string" xsi:type="element" />
+    </Parameters>
+    <Locals>
+      <Local name="l_nCounter" type="num" xsi:type="array" size="1" />
+    </Locals>
+    <Code><![CDATA[begin
+  sLanguage = x_sLanguage
+  switch sLanguage
+    case "FR"
+      
+      for l_nCounter = 0 to size(sTranslationFR)-1
+        sTranslation[l_nCounter]=sTranslationFR[l_nCounter]
+      endFor
+    break
+    default
+      // EN
+      for l_nCounter = 0 to size(sTranslationEN)-1
+        sTranslation[l_nCounter]=sTranslationEN[l_nCounter]
+      endFor
+      if sLanguage !="EN"
+        userPageAlert(sTranslation[25])
+      endIf
+      sLanguage = "EN"
+    break
+  endSwitch
+end]]></Code>
+  </Program>
+</Programs>

@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Programs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.staubli.com/robotics/VAL3/Program/2">
+  <Program name="start">
+    <Locals>
+      <Local name="l_pPoint" type="pointRx" xsi:type="array" size="1" />
+      <Local name="l_bRowDone" type="bool" xsi:type="array" size="1" />
+      <Local name="l_pnt" type="point" xsi:type="array" size="1" />
+      <Local name="l_nZ" type="num" xsi:type="array" size="1" />
+      <Local name="l_nY" type="num" xsi:type="array" size="1" />
+      <Local name="l_nChrData" type="num" xsi:type="array" size="1" />
+      <Local name="l_nRead" type="num" xsi:type="array" size="1" />
+    </Locals>
+    <Code><![CDATA[begin
+// Automated SGH NF Scan Routine
+// Created By: Ryan Pang
+// Created On: 20240919
+//
+// Description: Routine for doing a NF scan with hooks for Matlab control
+//
+// Notes:
+//
+// Parameters: 
+//
+  
+  userPage("index")
+  
+  // Initialize Status Flags 
+  l_bRowDone = false
+  bStart = false
+  bGo = false
+  bParse = false
+
+  // Start listening on the socket
+  taskCreate "sL", 100, SocketListen()
+  
+  // Wait for power to be applied
+  wait(isPowered())
+  // Wait for start
+  wait(bStart == true)
+  
+  // Arbitry delay to allow the robot power to settle out
+  delay(3)
+  
+  // Move to start position
+  l_pnt = jointToPoint(tTool, fFrame[0], jStart)
+  movel(l_pnt,tTool,mNomSpeed)
+  waitEndMove()
+  wait(isSettled())
+  
+  while true
+    // Don't start until the "GO" cmd is given  and all parsing is complete
+    wait(bGo == true and bParse == false)
+    
+    // Start the scan
+    // Load the first scan point
+    l_pPoint = pScanArea[0]  
+    
+    // For loops only increment in the y and z axes so no forward movment
+    for l_nZ=pScanArea[0].trsf.z to pScanArea[2].trsf.z step -nStep
+      l_pPoint.trsf.z=l_nZ
+      // This if statement does the raster scan. The l_bRowDone flag is toggled after each row is traversed 
+      // and then the step is flipped so the movement is in the opposite direction
+      if l_bRowDone==false
+        // Start in the top left corner. Move right
+        for l_nY=pScanArea[0].trsf.y to pScanArea[1].trsf.y step -nStep
+          l_pPoint.trsf.y = l_nY
+          movel(l_pPoint,tTool,mNomSpeed)
+          waitEndMove()
+          
+          // Deassert bGo
+          bGo=false
+          // Wait for the next move command
+          wait(bGo==true and bParse ==false)
+        endFor
+        // Completed a row
+        l_bRowDone=!l_bRowDone
+        
+      else
+        // This loop moves the probe to the left  
+        for l_nY=pScanArea[1].trsf.y to pScanArea[0].trsf.y step nStep
+          l_pPoint.trsf.y = l_nY
+          movel(l_pPoint,tTool,mNomSpeed)
+          waitEndMove()
+
+          // Deassert bGo
+          bGo=false
+          // Wait for the next move command
+          wait(bGo==true and bParse ==false)
+        endFor
+        // Completed a row
+        l_bRowDone=!l_bRowDone
+
+      endIf
+    endFor
+    // Reset the row flag
+    l_bRowDone=false
+    
+    // Move to the start point
+    l_pnt = jointToPoint(tTool, fFrame[0], jStart)
+    movel(l_pnt,tTool,mNomSpeed)
+    waitEndMove()
+    
+    // Deassert bGo
+    bGo=false
+
+    // Will keep looping
+    
+  endWhile
+end]]></Code>
+  </Program>
+</Programs>

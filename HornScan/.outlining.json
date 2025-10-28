@@ -1,0 +1,40 @@
+﻿{
+  "programs": [
+    {
+      "mode": 3,
+      "name": "start",
+      "nodes": [
+        {
+          "start": 84,
+          "end": 1350,
+          "isCollapsed": false
+        },
+        {
+          "start": 423,
+          "end": 1296,
+          "isCollapsed": false
+        },
+        {
+          "start": 486,
+          "end": 1240,
+          "isCollapsed": false
+        },
+        {
+          "start": 515,
+          "end": 784,
+          "isCollapsed": false
+        },
+        {
+          "start": 869,
+          "end": 1228,
+          "isCollapsed": false
+        },
+        {
+          "start": 882,
+          "end": 1150,
+          "isCollapsed": false
+        }
+      ]
+    }
+  ]
+}
