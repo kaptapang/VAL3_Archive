@@ -1,0 +1,127 @@
+{
+  "version": "1.0",
+  "bindings": [
+    {
+      "id": "lbl_title",
+      "attribute": "innerHTML",
+      "data": "sTranslation[0]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "rec1",
+      "attribute": "style.backgroundColor",
+      "data": "sHMI_Led[\"cube\"]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "rec1_Copy1",
+      "attribute": "style.backgroundColor",
+      "data": "sHMI_Led[\"frame\"]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "rec1_Copy2",
+      "attribute": "style.backgroundColor",
+      "data": "sHMI_Led[\"cylinder\"]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "rec1_Copy3",
+      "attribute": "style.backgroundColor",
+      "data": "sHMI_Led[\"sphere\"]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "rec1_Copy4",
+      "attribute": "style.backgroundColor",
+      "data": "sHMI_Led[\"sphere2\"]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "rec1_Copy5",
+      "attribute": "style.backgroundColor",
+      "data": "sHMI_Led[\"ToolOK\"]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "lbl2",
+      "attribute": "innerHTML",
+      "data": "sTranslation[1]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "lbl1",
+      "attribute": "innerHTML",
+      "data": "sTranslation[2]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "lbl1_Copy1",
+      "attribute": "innerHTML",
+      "data": "sTranslation[3]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "lbl1_Copy2",
+      "attribute": "innerHTML",
+      "data": "sTranslation[4]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "lbl1_Copy3",
+      "attribute": "innerHTML",
+      "data": "sTranslation[5]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "lbl1_Copy4",
+      "attribute": "innerHTML",
+      "data": "sTranslation[6]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "lbl1_Copy5",
+      "attribute": "innerHTML",
+      "data": "sTranslation[7]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "cbx1",
+      "attribute": "value",
+      "data": "sLanguage[0]",
+      "size": 1,
+      "direction": "rw",
+      "refresh": 1
+    }
+  ],
+  "callbacks": [],
+  "events": []
+}

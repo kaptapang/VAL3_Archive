@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Programs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.staubli.com/robotics/VAL3/Program/2">
+  <Program name="str2chr" access="public">
+    <Parameters xmlns="http://www.staubli.com/robotics/VAL3/Param/1">
+      <Parameter name="x_sStrIn" type="string" xsi:type="element" />
+      <Parameter name="x_nChrOut" type="num" xsi:type="array" use="reference" />
+    </Parameters>
+    <Locals>
+      <Local name="l_ind" type="num" xsi:type="array" size="1" />
+    </Locals>
+    <Code><![CDATA[begin
+// String to Character
+// Created By: Ryan Pang
+// Created On: 20240919
+//
+// Description: Based on Echodyne code. Converts ASCII string and converts in into Unicode character array
+//
+// Notes:
+//
+// Parameters: x_sStrIn  --> The input string to be converted into a character array (by value)
+//             x_nChrOut --> The output character array
+//
+  
+  for l_ind = 0 to len(x_sStrIn)-1
+    x_nChrOut[l_ind] = asc(x_sStrIn,l_ind)
+  endFor
+  
+end]]></Code>
+  </Program>
+</Programs>

@@ -1,0 +1,111 @@
+{
+  "version": "1.0",
+  "bindings": [
+    {
+      "id": "txt1",
+      "attribute": "value",
+      "data": "sMass[0]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "txt1_Copy1",
+      "attribute": "value",
+      "data": "sCGX[0]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "txt1_Copy2",
+      "attribute": "value",
+      "data": "sCGY[0]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "txt1_Copy3",
+      "attribute": "value",
+      "data": "sCGZ[0]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "txt1_Copy5",
+      "attribute": "value",
+      "data": "sIM[0,1]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "txt1_Copy6",
+      "attribute": "value",
+      "data": "sIM[0,2]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "txt1_Copy7",
+      "attribute": "value",
+      "data": "sIM[1,2]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "txt1_Copy8",
+      "attribute": "value",
+      "data": "sIM[1,1]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "txt1_Copy9",
+      "attribute": "value",
+      "data": "sIM[1,0]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "txt1_Copy10",
+      "attribute": "value",
+      "data": "sIM[2,2]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "txt1_Copy11",
+      "attribute": "value",
+      "data": "sIM[2,1]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "txt1_Copy12",
+      "attribute": "value",
+      "data": "sIM[2,0]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    },
+    {
+      "id": "txt1_Copy4",
+      "attribute": "value",
+      "data": "sIM[0,0]",
+      "size": 1,
+      "direction": "r",
+      "refresh": 1
+    }
+  ],
+  "callbacks": [],
+  "events": []
+}

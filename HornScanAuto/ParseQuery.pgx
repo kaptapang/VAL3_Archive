@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Programs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.staubli.com/robotics/VAL3/Program/2">
+  <Program name="ParseQuery">
+    <Locals>
+      <Local name="l_sReply" type="string" xsi:type="array" size="1" />
+    </Locals>
+    <Code><![CDATA[begin
+// Parse Query
+// Created By: Ryan Pang
+// Created On: 20240919
+//
+// Description: Takes the prompt strings that SocketListen() puts in sPrompt and translates them into the appropriate VAL3 queries, writes the responses to the socket
+//
+// Notes:
+//
+  
+  // Signal query parsing in process
+  bParse=true
+  
+  switch sPrompt
+    // Is the robot power on?
+    case "PWR?"
+      if isPowered()
+        l_sReply = "ON"
+      else
+        l_sReply = "OFF"
+      endIf
+    break
+    
+    // IDN
+    case "IDN?"
+      // Need to implement something using the getVersion cmd
+      l_sReply = "CS9 TX2-90XL"
+    break
+    
+    // Completed Movement?
+    case "DONE?"
+      if isEmpty()
+        l_sReply = "YES"
+      else
+        l_sReply = "NO"
+      endIf
+    break
+    
+    // Is the arm settled?
+    case "SET?"
+      if isSettled()
+        l_sReply = "YES"
+      else
+        l_sReply = "NO"
+      endIf
+    break
+    
+    default
+      l_sReply = "QUERY NOT FOUND"
+    break
+  endSwitch
+  
+  // Send reply to socket
+  call SocketWrite(l_sReply)
+  
+  // Signal completion of query parsing
+  bParse=false
+  // Clear the CMD string array
+  sPrompt = delete(sPrompt,len(sPrompt),0)
+
+end]]></Code>
+  </Program>
+</Programs>

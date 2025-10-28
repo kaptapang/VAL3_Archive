@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://www.staubli.com/robotics/VAL3/Project/3">
+  <Parameters version="s8.18.1Cs9_BS4010" stackSize="5000" millimeterUnit="true" />
+  <Programs>
+    <Program file="chr2str.pgx" />
+    <Program file="initialize.pgx" />
+    <Program file="ParseCmd.pgx" />
+    <Program file="ParseQuery.pgx" />
+    <Program file="SocketListen.pgx" />
+    <Program file="SocketWrite.pgx" />
+    <Program file="start.pgx" />
+    <Program file="stop.pgx" />
+    <Program file="str2chr.pgx" />
+  </Programs>
+  <Database>
+    <Data file="HornScanAuto.dtx" />
+  </Database>
+  <Libraries />
+</Project>

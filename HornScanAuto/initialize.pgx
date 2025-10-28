@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Programs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.staubli.com/robotics/VAL3/Program/2">
+  <Program name="initialize">
+    <Code><![CDATA[begin
+  // Initialization Routine
+  // Created By: Ryan Pang
+  // Created On: 20241009
+  //
+  // Description: Based on ED routine by J. Jerard Performs initialization routine. Sets all to default values/locations
+  //
+  // Notes: 
+  //
+  
+  sStatus = "Running initialization routine...."
+  // Reset initialization flag
+  bInitStatus = false
+  
+  // Reset parse flag
+  bParse = false
+  
+  // Reset load flag
+  bLoad = false
+  
+  // Set user display to init page
+  userPage("index")
+  
+  
+  
+  
+  // Initialization Complete
+  bInitStatus = true
+  sStatus = "Initialization complete."
+  
+end]]></Code>
+  </Program>
+</Programs>

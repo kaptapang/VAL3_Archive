@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Programs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.staubli.com/robotics/VAL3/Program/2">
+  <Program name="SocketWrite">
+    <Parameters xmlns="http://www.staubli.com/robotics/VAL3/Param/1">
+      <Parameter name="x_sWrite" type="string" xsi:type="element" />
+    </Parameters>
+    <Locals>
+      <Local name="l_nWrite" type="num" xsi:type="array" size="100" />
+    </Locals>
+    <Code><![CDATA[begin
+// Socket Write
+// Created By: Ryan Pang
+// Created On: 20240919
+//
+// Description: Write a string out on the socket connection. Performs a string to character conversion with strtochr()
+//
+// Notes:
+//
+// Parameters: x_sWrite  --> String to write out
+//  
+  
+  // Convert the string to a unicode character array
+  call str2chr(x_sWrite, l_nWrite)
+  // Send to the socket
+  sioSet(sioNATE, l_nWrite)
+  
+end]]></Code>
+  </Program>
+</Programs>

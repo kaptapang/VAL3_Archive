@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Programs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.staubli.com/robotics/VAL3/Program/2">
+  <Program name="SocketListen" access="public">
+    <Locals>
+      <Local name="l_nChrPrompt" type="num" xsi:type="array" size="100" />
+      <Local name="l_nChrRead" type="num" xsi:type="array" size="1" />
+      <Local name="l_ind" type="num" xsi:type="array" size="1" />
+    </Locals>
+    <Code><![CDATA[begin
+// Socket Listen
+// Created By: Ryan Pang
+// Created On: 20240919
+//
+// Description: Listens to socket for commands or queries and calls the ParseCmd() or ParseQuery() functions as needed
+//
+// Notes: The parsing functions are responsible for asserting and deasserting the bParse flag as well as clearing sCmd upon completion
+//
+  
+  // Initialize
+  l_nChrRead = 0
+  bParse = false
+  
+  // Infinite loop continually checks the socket for commands or queries
+  while true
+    
+    // Don't do anything while parsing
+    if bParse
+      wait(!bParse)
+    endIf
+    
+    // Clear out old commands
+    for l_ind = 0 to size(l_nChrPrompt)-1
+      l_nChrPrompt[l_ind] = 0
+    endFor
+    // Check the socket for input. Return is the number of characters read.
+    // 0 --> Empty
+    //-1 --> Error
+    l_nChrRead = sioGet(sioNATE, l_nChrPrompt)
+  
+    // l_nRead > 1 means something was read on the socket
+    if l_nChrRead >= 1
+      // Convert the characters into a string and put them into the prompt string array
+      call chr2str(l_nChrPrompt,sPrompt,l_nChrRead)
+    
+      // Determine if the incoming command or a query and call the cooresponding function
+      if right(sPrompt,1) == "?"
+        call ParseQuery()
+      else
+        call ParseCmd()
+      endIf
+    
+    endIf
+    
+  endWhile
+  
+end]]></Code>
+  </Program>
+</Programs>

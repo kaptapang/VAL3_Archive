@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Programs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.staubli.com/robotics/VAL3/Program/2">
+  <Program name="stop">
+    <Locals>
+      <Local name="l_pnt" type="point" xsi:type="array" size="1" />
+    </Locals>
+    <Code><![CDATA[begin
+// Close out
+// Created By: Ryan Pang
+// Created On: 20240919
+//
+// Description: 
+//
+// Notes:
+//
+// Parameters:
+//
+  
+  l_pnt = jointToPoint(tTool, fFrame[0], jStart)
+  movel(l_pnt,tTool,mNomSpeed)
+  waitEndMove()
+  disablePower()
+  
+  clearBuffer(sioNATE)
+  
+end]]></Code>
+  </Program>
+</Programs>
